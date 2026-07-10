@@ -1,0 +1,2 @@
+# Ignore the fine-tuned RoBERTa model directory
+backend/roberta_squad2_finetuned/

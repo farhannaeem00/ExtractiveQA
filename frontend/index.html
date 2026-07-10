@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QA Extraction</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- Animated Background -->
+        <div class="bg-glow-1"></div>
+        <div class="bg-glow-2"></div>
+
+        <div class="container">
+            <!-- Header -->
+            <header class="header">
+                <div class="title-wrapper">
+                    <h1 class="title">QA EXTRACTOR</h1>
+                </div>
+                <p class="subtitle">Powered by RoBERTa Intelligence</p>
+                <span class="status-badge">
+                    <span class="status-dot"></span>
+                    <span>Ready to Analyze</span>
+                </span>
+            </header>
+
+            <main class="main-content">
+                <!-- Input Section -->
+                <section class="input-section">
+                    <div class="input-group">
+                        <label class="label">
+                            <span class="label-text">Paragraph</span>
+                            <span class="label-hint">Enter text to analyze (max 5000 characters)</span>
+                        </label>
+                        <textarea 
+                            id="context" 
+                            class="textarea"
+                            placeholder="Paste your paragraph here..."
+                            spellcheck="true"
+                        ></textarea>
+                        <span class="char-count"><span id="charCount">0</span>/5000</span>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="label">
+                            <span class="label-text">Question</span>
+                            <span class="label-hint">Ask anything about the paragraph</span>
+                        </label>
+                        <div class="question-input-wrapper">
+                            <input 
+                                type="text" 
+                                id="question" 
+                                class="input"
+                                placeholder="What would you like to know?"
+                            >
+                            <button class="btn-submit" onclick="getAnswer()" id="submitBtn">
+                                <span>Extract</span>
+                                <span class="btn-icon">⚡</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Results Section -->
+                <section class="results-section">
+                    <!-- Answer Container -->
+                    <div class="answer-container" id="answerContainer" style="display: none;">
+                        <div class="answer-header">
+                            <h3 class="answer-title">Answer</h3>
+                            <span class="confidence-badge" id="confidenceBadge"></span>
+                        </div>
+
+                        <div class="paragraph-highlight">
+                            <p id="highlightedParagraph"></p>
+                        </div>
+
+                        <div class="answer-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Confidence Score</span>
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" id="confidenceFill"></div>
+                                </div>
+                                <span class="confidence-text" id="confidenceText">0%</span>
+                            </div>
+                        </div>
+
+                        <div class="answer-box">
+                            <p class="answer-text" id="answer"></p>
+                        </div>
+
+                        <button class="btn-new-question" onclick="resetQuestion()">
+                            ✨ Ask Another Question
+                        </button>
+                    </div>
+
+                    <!-- Loading State -->
+                    <div class="loading-state" id="loadingState" style="display: none;">
+                        <div class="loader">
+                            <div class="loader-dot"></div>
+                            <div class="loader-dot"></div>
+                            <div class="loader-dot"></div>
+                        </div>
+                        <p class="loading-text">Analyzing with RoBERTa...</p>
+                    </div>
+
+                    <!-- Error State -->
+                    <div class="error-state" id="errorState" style="display: none;">
+                        <div class="error-icon">⚠️</div>
+                        <p class="error-text" id="errorMessage"></p>
+                        <button class="btn-retry" onclick="resetQuestion()">Try Again</button>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div class="empty-state" id="emptyState">
+                        <div class="empty-icon">🤖</div>
+                        <p class="empty-text">Enter a paragraph and ask a question to begin</p>
+                    </div>
+                </section>
+
+                <!-- History Section -->
+                <section class="history-section" id="historySection" style="display: none;">
+                    <h3 class="history-title">📚 Recent Questions</h3>
+                    <div class="history-list" id="historyList"></div>
+                </section>
+            </main>
+
+            <!-- Footer -->
+            <footer class="footer">
+                Built with <span class="heart">♥</span> using Advanced AI
+            </footer>
+        </div>
+    </div>
+
+<script src="script.js"></script>
+</body>
+</html>
