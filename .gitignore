@@ -1,2 +1,37 @@
-# Ignore the fine-tuned RoBERTa model directory
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Local fine-tuned model weights (large binary artifacts)
 backend/roberta_squad2_finetuned/
+
+# Build and packaging
+build/
+dist/
+wheels/
+*.egg-info/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Logs and local files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
