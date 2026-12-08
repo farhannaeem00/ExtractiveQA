@@ -103,8 +103,8 @@
             answerContainer.style.display = 'block';
 
             const answer = data.answer;
-            const score = data.score !== undefined ? data.score : 0;
-            const confidencePercent = Math.round(score * 100);
+            const score = data.confidence !== undefined ? data.confidence : (data.score !== undefined ? data.score : 0);
+            const confidencePercent = Math.max(0, Math.min(100, Math.round(score * 100)));
 
             confidenceBadge.textContent = `${confidencePercent}% Match`;
             confidenceFill.style.width = `${confidencePercent}%`;
